@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-ogl_qwen.py  —  OGL Exhibit Table Extractor  (Qwen2-VL edition)
+ogl_qwen-3b.py  —  OGL Exhibit Table Extractor  (Qwen2.5-VL-3B edition)
 =========================================================================
-Uses Qwen2-VL-7B-Instruct, a model specifically trained on document
+Uses Qwen2.5-VL-3B-Instruct, a model specifically trained on document
 understanding, OCR, and table extraction.  Replaces FastVLM which was
 designed for fast mobile inference, not accurate document reading.
 
@@ -21,10 +21,10 @@ Pipeline per page
 
 Usage
 -----
-  python3 ogl_qwen.py
-  python3 ogl_qwen.py --model ~/qwen_weights --start 11
-  python3 ogl_qwen.py Book_0001*.pdf --start 11 --device cuda
-  python3 ogl_qwen.py --start 11 --end 11 --debug
+  python3 ogl_qwen-3b.py
+  python3 ogl_qwen-3b.py --model ~/qwen25_3b_weights --start 11
+  python3 ogl_qwen-3b.py Book_0001*.pdf --start 11 --device cuda
+  python3 ogl_qwen-3b.py --start 11 --end 11 --debug
 
 Output: <basename>_catalog.xlsx
 """
@@ -587,15 +587,15 @@ def write_excel(rows: list[dict], path: str) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(
         description="Extract OGL lease tables from county clerk PDFs "
-                    "using Qwen2-VL-7B-Instruct.",
+                    "using Qwen2.5-VL-3B-Instruct.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=textwrap.dedent("""\
             Examples
             --------
-              python3 ogl_qwen.py
-              python3 ogl_qwen.py --start 11 --end 11 --debug
-              python3 ogl_qwen.py --model ~/qwen_weights --device cuda
-              python3 ogl_qwen.py Book_0001*.pdf --start 11 --filter T05N
+              python3 ogl_qwen-3b.py
+              python3 ogl_qwen-3b.py --start 11 --end 11 --debug
+              python3 ogl_qwen-3b.py --model ~/qwen25_3b_weights --device cuda
+              python3 ogl_qwen-3b.py Book_0001*.pdf --start 11 --filter T05N
         """),
     )
     ap.add_argument("pdfs",      nargs="*",
@@ -678,15 +678,15 @@ if __name__ == "__main__":
 #                --index-url https://download.pytorch.org/whl/cu121  # for CUDA
 #
 # 4. DOWNLOAD MODEL WEIGHTS  (~15 GB)
-#    huggingface-cli download Qwen/Qwen2-VL-7B-Instruct \
-#        --local-dir ~/qwen_weights
+#    huggingface-cli download Qwen/Qwen2.5-VL-3B-Instruct \
+#        --local-dir ~/qwen25_3b_weights
 #
 # 5. RUN
-#    python3 ogl_qwen.py --model ~/qwen_weights --start 11
+#    python3 ogl_qwen-3b.py --model ~/qwen25_3b_weights --start 11
 #
 #    With 28 GB VRAM, no quantization needed:
-#      python3 ogl_qwen.py --model ~/qwen_weights
+#      python3 ogl_qwen-3b.py --model ~/qwen25_3b_weights
 #
 #    On smaller GPUs, use 4-bit:
-#      python3 ogl_qwen.py --model ~/qwen_weights --quantize 4bit
+#      python3 ogl_qwen-3b.py --model ~/qwen25_3b_weights --quantize 4bit
 # =============================================================================

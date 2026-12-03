@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ogl_fastvlm.py  —  OGL Exhibit Table Extractor  (FastVLM-1.5B edition)
+ogl_fastvlm_1_5b.py  —  OGL Exhibit Table Extractor  (FastVLM-1.5B edition)
 ================================================================================
 Uses Apple's FastVLM-1.5B, a compact vision-language model that fits entirely
 on a single GPU.  Faster than the 7B, uses ~3 GB VRAM.
@@ -20,10 +20,10 @@ Pipeline per page
 
 Usage
 -----
-  python3 ogl_fastvlm.py
-  python3 ogl_fastvlm.py --model ~/fastvlm_1_5b_weights --start 11
-  python3 ogl_fastvlm.py --start 11 --end 11 --debug
-  python3 ogl_fastvlm.py --start 11 --end 11 --describe
+  python3 ogl_fastvlm_1_5b.py
+  python3 ogl_fastvlm_1_5b.py --model ~/fastvlm_1_5b_weights --start 11
+  python3 ogl_fastvlm_1_5b.py --start 11 --end 11 --debug
+  python3 ogl_fastvlm_1_5b.py --start 11 --end 11 --describe
 
 Output: <basename>_catalog.xlsx
 
@@ -606,10 +606,10 @@ def main() -> None:
         epilog=textwrap.dedent("""\
             Examples
             --------
-              python3 ogl_qwen.py
-              python3 ogl_qwen.py --start 11 --end 11 --debug
-              python3 ogl_qwen.py --model ~/qwen_weights --device cuda
-              python3 ogl_qwen.py Book_0001*.pdf --start 11 --filter T05N
+              python3 ogl_fastvlm_1_5b.py
+              python3 ogl_fastvlm_1_5b.py --start 11 --end 11 --debug
+              python3 ogl_fastvlm_1_5b.py --model ~/fastvlm_1_5b_weights --device cuda
+              python3 ogl_fastvlm_1_5b.py Book_0001*.pdf --start 11 --filter T05N
         """),
     )
     ap.add_argument("pdfs",      nargs="*",
@@ -696,7 +696,7 @@ if __name__ == "__main__":
 #        --local-dir ~/fastvlm_1_5b_weights
 #
 # 5. RUN
-#    python3 ogl_fastvlm.py --model ~/fastvlm_1_5b_weights --start 11
+#    python3 ogl_fastvlm_1_5b.py --model ~/fastvlm_1_5b_weights --start 11
 #
 #    With 28 GB VRAM, no quantization needed.
 #    On a single smaller GPU: add --quantize 4bit

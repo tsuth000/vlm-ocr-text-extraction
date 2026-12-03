@@ -1,0 +1,7 @@
+# Source documents and outputs contain real records; never commit them
+*.pdf
+*.xlsx
+*.csv
+*.png
+__pycache__/
+*.pyc

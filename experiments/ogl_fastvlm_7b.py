@@ -2,13 +2,9 @@
 """
 ogl_fastvlm_7b.py  —  OGL Exhibit Table Extractor  (FastVLM-7B edition)
 =========================================================================
-Uses FastVLM-7B, a model specifically trained on document
-understanding, OCR, and table extraction.  Replaces FastVLM which was
-designed for fast mobile inference, not accurate document reading.
-
-Qwen2-VL uses the standard transformers AutoProcessor interface — no
-custom LLaVA generate overrides, no IMAGE_TOKEN_INDEX splicing, no
-multi-GPU routing workarounds.
+Uses Apple's FastVLM-7B, loaded through its LLaVA-Qwen2 remote code.
+Image features are spliced into the prompt at IMAGE_TOKEN_INDEX (-200)
+and passed to model.generate(images=...).
 
 Pipeline per page
 -----------------
@@ -70,7 +66,7 @@ except ImportError:
 
 # ── constants ──────────────────────────────────────────────────────────────────
 
-DEFAULT_MODEL = "Qwen/FastVLM-7B"
+DEFAULT_MODEL = "apple/FastVLM-7B"
 DEFAULT_DPI   = 150       # processor resizes internally; no need for high DPI
 MAX_RETRIES   = 2
 
@@ -678,7 +674,6 @@ if __name__ == "__main__":
 # 4. DOWNLOAD MODEL WEIGHTS  (~15 GB)
 #    huggingface-cli download apple/FastVLM-7B \
 #        --local-dir ~/fastvlm_7b_weights
-#        --local-dir ~/qwen_weights
 #
 # 5. RUN
 #    python3 ogl_fastvlm_7b.py --model ~/fastvlm_7b_weights --start 11

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ogl_qwen.py  —  OGL Exhibit Table Extractor  (Qwen2-VL edition)
+ogl_qwen-backup.py  —  OGL Exhibit Table Extractor  (Qwen2-VL edition, reworked prompt)
 =========================================================================
 Uses Qwen2-VL-7B-Instruct, a model specifically trained on document
 understanding, OCR, and table extraction.  Replaces FastVLM which was
@@ -21,10 +21,10 @@ Pipeline per page
 
 Usage
 -----
-  python3 ogl_qwen.py
-  python3 ogl_qwen.py --model ~/qwen_weights --start 11
-  python3 ogl_qwen.py Book_0001*.pdf --start 11 --device cuda
-  python3 ogl_qwen.py --start 11 --end 11 --debug
+  python3 ogl_qwen-backup.py
+  python3 ogl_qwen-backup.py --model ~/qwen_weights --start 11
+  python3 ogl_qwen-backup.py Book_0001*.pdf --start 11 --device cuda
+  python3 ogl_qwen-backup.py --start 11 --end 11 --debug
 
 Output: <basename>_catalog.xlsx
 """
@@ -590,10 +590,10 @@ def main() -> None:
         epilog=textwrap.dedent("""\
             Examples
             --------
-              python3 ogl_qwen.py
-              python3 ogl_qwen.py --start 11 --end 11 --debug
-              python3 ogl_qwen.py --model ~/qwen_weights --device cuda
-              python3 ogl_qwen.py Book_0001*.pdf --start 11 --filter T05N
+              python3 ogl_qwen-backup.py
+              python3 ogl_qwen-backup.py --start 11 --end 11 --debug
+              python3 ogl_qwen-backup.py --model ~/qwen_weights --device cuda
+              python3 ogl_qwen-backup.py Book_0001*.pdf --start 11 --filter T05N
         """),
     )
     ap.add_argument("pdfs",      nargs="*",
@@ -680,11 +680,11 @@ if __name__ == "__main__":
 #        --local-dir ~/qwen_weights
 #
 # 5. RUN
-#    python3 ogl_qwen.py --model ~/qwen_weights --start 11
+#    python3 ogl_qwen-backup.py --model ~/qwen_weights --start 11
 #
 #    With 28 GB VRAM, no quantization needed:
-#      python3 ogl_qwen.py --model ~/qwen_weights
+#      python3 ogl_qwen-backup.py --model ~/qwen_weights
 #
 #    On smaller GPUs, use 4-bit:
-#      python3 ogl_qwen.py --model ~/qwen_weights --quantize 4bit
+#      python3 ogl_qwen-backup.py --model ~/qwen_weights --quantize 4bit
 # =============================================================================
